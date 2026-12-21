@@ -203,7 +203,13 @@ section { display: flow-root; }
 .about-layout > div { min-width: 0; }
 .portrait { margin: 1vw 1vw 0 0; }
 .portrait img { display: block; width: 100%; height: auto; }
-.crop {overflow: hidden;}
+.crop img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center bottom;
+}
 .contact { font-size: .85rem; text-align: left; }
 .actions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; font-size: .85rem; text-align: left; }
 .left { width: auto; }
