@@ -259,6 +259,23 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
     p, h1, h2, h3, h4, a, .post-date { color: black; }
 }
 
+.study-guide h2 { margin: 1.25rem 0 .5rem 1vw; }
+.study-guide h3 { margin: 0 0 .5rem 1vw; }
+.study-guide ul { margin-left: 1vw; padding-left: 0; }
+.study-guide li { position: relative; padding-left: 1em; }
+.study-guide li::marker { content: ""; }
+.study-guide li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .65em;
+    width: .35em;
+    height: .35em;
+    border-radius: 50%;
+    background: currentColor;
+}
+.study-guide ul + h3 { margin-top: 1.25rem; }
+.study-guide section { margin-bottom: 0; }
 .link-columns {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
