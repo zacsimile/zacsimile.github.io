@@ -1,0 +1,118 @@
+title: Zach Marin - Things move fast in Japan
+category: blog
+date: 2026-12-21
+summary: Local processing go brrr.
+---
+        <article>
+            <h1>Things move fast in Japan</h1>
+            <figure class="crop"><img src="images/shinkansen.jpeg" alt="To-go coffee riding past Mount Fuji on a Shinkansen high-speed train from Kyoto to Tokyo." style="margin: -1000px 0 0 0; height: 1000 px;"></figure>
+            <section>
+                <p>
+                    My fiancée and I recently traveled to Japan for the first time. It is a 
+                    wonderful country to visit, full of history, natural beauty, exciting 
+                    metropolises, incredible art, excellent food, and kind people. It also has 
+                    high-quality engineering.
+                </p>
+                <p>
+                    Up until this point, I'd interacted with Japanese engineering through its 
+                    exports, namely a Toyota car I used to drive and the many Hamamatsu sCMOS 
+                    cameras I've used in my career. The most notable feature I'd identified in 
+                    these machines is that they always work.
+                </p>
+                <p>
+                    In Japan, in addition to everything working, electronic processing 
+                    was noticeably much faster than I've seen elsewhere. This showed up 
+                    particularly in three spots: autofilling of forms from a passport scan, 
+                    facial recognition at customs, and train gate access with integrated circuit 
+                    (IC) cards. In all of these cases, processing was effectively instant. 
+                    I wondered how this was achieved.
+                </p>
+            </section>
+            <section>
+                <h2>Passport scanning</h2>
+                <p>
+                    The passport scan on Visit Japan's website autofilled my name,
+                    passport number, and other fields on the fly using my phone camera. 
+                    Whereas, in my experience, this often takes at least 
+                    30 seconds on an airline's website or when applying for an apartment, Visit 
+                    Japan extracted all of the information from the passport photo faster than I 
+                    could perceive a delay. I'd thought I'd done something wrong when it 
+                    snapped from the image back to the form so quickly. 
+                </p>
+                <p>
+                    I decided to poke around a bit to find out why. I went to Visit Japan's website and hit 
+                    right click + view source. Sure enough, there was a JavaScript file embedded 
+                    in the page called <em>mrzcode_ocr.js</em>. It turns out 
+                    that Visit Japan's website processes passports by performing optical character 
+                    recognition (OCR) in your browser on the passport's 
+                    <a href="https://en.wikipedia.org/wiki/Machine-readable_passport">machine-readable zone</a> 
+                    (MRZ), a region at the bottom of the passport page containing two lines of 
+                    characters identifying the document type, the holder's name, and other 
+                    important information in a fixed order. 
+                </p>
+                <p>
+                    The next step was to de-minify the JavaScript code and look at what was present. 
+                    Historically, I'd do this on my own, but modern large language models are fast
+                    at this kind of processing. I used one to identify the line numbers of the most 
+                    important blocks of code. As it turns out, first, the user lines the passport up 
+                    with guidelines superimposed on their camera's image so that the passport is roughly 
+                    centered in the picture. 
+                    <a href="https://docs.opencv.org/3.4.10/df/d0a/tutorial_js_intro.html">OpenCV.js</a> 
+                    is used to crop the MRZ. The crop is then passed to Baidu's 
+                    <a href="https://github.com/PaddlePaddle/Paddle.js/">Paddle.js</a> OCR module, 
+                    which uses a neural network to convert image to text. The text is in a known order 
+                    according to the MRZ standards and can be used to populate name, date of birth, 
+                    and the other standard fields. Finally, OpenCV is used to crop the user's face 
+                    by estimating a position in the image relative to the MRZ. The position is 
+                    optionally refined with OpenCV's facial recognition algorithms. All of this happens 
+                    locally on the browser. This whole process happens in less than 1 second, which is 
+                    the reported threshold at which changes in productivity become imperceptible 
+                    (<a href="https://www.cs.umd.edu/~ben/papers/Shneiderman1984Response.pdf">Shneiderman, B. Response time and display rate in human performance with computers. ACM Comput. Surv. 16, 265–285 (1984)</a>).
+                </p>
+            </section>
+            <section>
+                <h2>Facial recognition</h2>
+                <p>
+                    As we walked through the airport, there were screens that drew boxes around our faces 
+                    in the video feed of us walking. The boxes were the color of the lane we were supposed 
+                    to walk through to get to passport control and then customs. They were at the very least 
+                    accurately linked to the category we had been assigned via Visit Japan's website, which
+                    made it seem like it was full facial regonition rather than just object detection. 
+                    Everywhere we turned, there was a screen guiding us in real time. I have not yet 
+                    figured out what technology they used to do this.
+                </p>
+            </section>
+            <section>
+                <h2>IC cards</h2>
+                <p>
+                    We purchased <a href="https://en.wikipedia.org/wiki/ICOCA">ICOCA cards</a> on arriving. 
+                    These are charge cards that work all over the country (like Suica and other sister cards) 
+                    and allowed us to swipe in and out of trains (including the high-speed Shinkansen), buses, 
+                    and we could even have used them to pay for bike storage and food. 
+                    Their processing time is instantaneous, to the point where you can approach train gates 
+                    at walking speed, tap, and the gates will open quickly enough to move through without
+                    slowing down.
+                </p>
+                <p>
+                    The main reason this is so fast is that the card stores its own ID and current balance,
+                    so there are no remote calls to servers. The gate simply updates the card's balance. 
+                    The second reason is Japan's <a href="https://en.wikipedia.org/wiki/FeliCa">FeliCa</a> 
+                    system (a near-field communication system), which enables this update to finish in 
+                    under 200 ms. Furthermore, FeliCa can operate at a distance of 85 mm from the terminal, 
+                    allowing the transaction to happen earlier so the card holder can continue walking 
+                    without slowing down.
+                </p>
+                <p>
+                    More details on IC cards and their history can be found in <a href="https://www.tokyodev.com/articles/the-story-of-suica">this TokyoDev blog post</a>.
+                </p>
+            </section>
+            <section>
+                <h2>Final thoughts</h2>
+                <p>
+                    Local processing seems to be key in accelerating digital operations in Japan. Come 
+                    to think of it, on the Hamamatsu cameras they perform hot pixel correction on the 
+                    field-programmable gate array on the camera link card, before the data even makes 
+                    it to the computer. I guess I have been benefiting from local processing all along.
+                </p>
+            </section>
+        </article>

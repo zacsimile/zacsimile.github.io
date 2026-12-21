@@ -149,6 +149,8 @@ footer {
     text-align: center;
 }
 
+em { font-family: 'Courier New', Courier, monospace; font-style: normal; }
+
 @media (orientation: portrait) {
     body {
         min-height: 100%;
@@ -201,6 +203,7 @@ section { display: flow-root; }
 .about-layout > div { min-width: 0; }
 .portrait { margin: 1vw 1vw 0 0; }
 .portrait img { display: block; width: 100%; height: auto; }
+.crop {overflow: hidden;}
 .contact { font-size: .85rem; text-align: left; }
 .actions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; font-size: .85rem; text-align: left; }
 .left { width: auto; }
@@ -249,3 +252,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
     main { width: 100%; margin: 0; padding: 0; background: white; }
     p, h1, h2, h3, h4, a, .post-date { color: black; }
 }
+
+.link-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 2rem;
+    text-align: left;
+}
+.link-columns li + li { margin-top: .5rem; }

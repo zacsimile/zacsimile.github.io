@@ -6,11 +6,25 @@
     <description>Notes, experiments, and miscellaneous investigations by Zach Marin.</description>
     <language>en</language>
     <item>
+      <title>Things move fast in Japan</title>
+      <link>https://zacsimile.github.io/japan-speed.html</link>
+      <guid>https://zacsimile.github.io/japan-speed.html</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Local processing go brrr.</description>
+    </item>
+    <item>
       <title>Cat math</title>
       <link>https://zacsimile.github.io/cat.html</link>
       <guid>https://zacsimile.github.io/cat.html</guid>
       <pubDate>Sun, 18 Jan 2026 00:00:00 GMT</pubDate>
       <description>Does paw size or weight matter more when a hungry cat stands on your chest?</description>
+    </item>
+    <item>
+      <title>A self-study guide to super-resolution microscopy</title>
+      <link>https://zacsimile.github.io/super-resolution.html</link>
+      <guid>https://zacsimile.github.io/super-resolution.html</guid>
+      <pubDate>Fri, 16 Jan 2026 00:00:00 GMT</pubDate>
+      <description>A reading list for learning the optics and data analysis behind single-molecule localization microscopy.</description>
     </item>
     <item>
       <title>Modeling pairwise distances</title>

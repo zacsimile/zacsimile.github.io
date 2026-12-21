@@ -7,10 +7,10 @@ use std::path::{Path, PathBuf};
 
 const SITE_URL: &str = "https://zacsimile.github.io";
 
-const NAV_ITEMS: [(&str, &str, &str); 3] = [
-    ("about", "index.html", "About me"),
-    ("research", "research.html", "Research"),
-    ("blog", "blog.html", "Blog"),
+const NAV_ITEMS: [(&str, &str); 3] = [
+    ("index.html", "About me"),
+    ("research.html", "Research"),
+    ("blog.html", "Blog"),
 ];
 
 const SOCIAL_LINKS: [(&str, &str); 5] = [
@@ -84,7 +84,6 @@ const MATHJAX_HEAD: &str = r#"    <script>
 struct Page {
     output: String,
     title: String,
-    nav: Option<String>,
     category: Option<String>,
     date: Option<String>,
     date_modified: Option<String>,
@@ -206,9 +205,11 @@ fn parse_page(path: &Path) -> Result<Page, String> {
     let required =
         |key: &str| take(key).ok_or_else(|| format!("{}: missing {key}", path.display()));
     Ok(Page {
-        output: required("output")?,
+        output: take("output")
+            .filter(|value| !value.is_empty())
+            .or_else(|| path.file_name()?.to_str().map(str::to_owned))
+            .ok_or_else(|| format!("{}: invalid filename", path.display()))?,
         title: required("title")?,
-        nav: take("nav").filter(|value| !value.is_empty()),
         category: take("category").filter(|value| !value.is_empty()),
         date: take("date").filter(|value| !value.is_empty()),
         date_modified: take("date_modified").filter(|value| !value.is_empty()),
@@ -310,9 +311,9 @@ fn render(page: &Page) -> String {
             (
                 "header",
                 &header(if page.category.as_deref() == Some("blog") {
-                    Some("blog")
+                    "blog.html"
                 } else {
-                    page.nav.as_deref()
+                    &page.output
                 }),
             ),
             ("body", &indent(&page_body, 8)),
@@ -366,7 +367,6 @@ fn render_blog_index(posts: &[&Page]) -> String {
     let page = Page {
         output: "blog.html".into(),
         title: "Zach Marin - Blog".into(),
-        nav: Some("blog".into()),
         category: None,
         date: None,
         date_modified: None,
@@ -410,7 +410,7 @@ impl Page {
 }
 
 /// Builds the shared header and marks the active navigation item.
-fn header(active: Option<&str>) -> String {
+fn header(active: &str) -> String {
     let mut html = String::from(
         r#"    <header>
         <a class="site-name" href="index.html">Zach Marin</a>
@@ -418,8 +418,8 @@ fn header(active: Option<&str>) -> String {
             <ul>
 "#,
     );
-    for (key, href, label) in NAV_ITEMS {
-        if active == Some(key) {
+    for (href, label) in NAV_ITEMS {
+        if active == href {
             writeln!(html, "                <li><strong><a href=\"{href}\" aria-current=\"page\">{label}</a></strong></li>").unwrap();
         } else {
             writeln!(
@@ -571,7 +571,7 @@ mod tests {
     #[test]
     /// Verifies that exactly one navigation link is marked as active.
     fn active_navigation_is_marked() {
-        let html = header(Some("blog"));
+        let html = header("blog.html");
         assert!(html.contains("href=\"blog.html\" aria-current=\"page\""));
         assert_eq!(html.matches("aria-current").count(), 1);
     }
@@ -612,7 +612,6 @@ mod tests {
         let mut page = Page {
             output: "post.html".into(),
             title: "Post".into(),
-            nav: None,
             category: Some("blog".into()),
             date: Some("2026-01-18".into()),
             date_modified: None,

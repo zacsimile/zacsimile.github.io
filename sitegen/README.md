@@ -34,8 +34,8 @@ cargo run -- --content content --output /tmp/guccify-preview
 Pages in `content/` have a short metadata header followed by `---` and an HTML
 fragment. Supported fields are:
 
-- `title` and `output` (required)
-- `nav`: `about`, `research`, `blog`, or blank
+- `title` (required)
+- `output` optionally overrides the source filename in the output directory
 - `mathjax`: `true` to load MathJax 3
 - `category`: set to `blog` to add a page to the blog index and RSS feed
 - `date`: creation/publication date, required for blog pages, in `YYYY-MM-DD` format
@@ -44,8 +44,8 @@ fragment. Supported fields are:
 - `layout`: `bare` for the 404-style page
 - `footer`: optional custom footer HTML
 
-The output path, shared navigation, social links, stylesheets, and normal footer
-are assembled by the generator.
+The generator highlights the navigation link matching the output path.
+Blog posts always highlight Blog.
 
 For example, an updated blog post can use:
 
