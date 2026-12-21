@@ -262,7 +262,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
 .link-columns {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-    gap: 2rem;
+    column-gap: 2rem;
     text-align: left;
 }
 .link-columns li + li { margin-top: .5rem; }
