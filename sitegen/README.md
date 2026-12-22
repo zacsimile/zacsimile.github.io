@@ -45,7 +45,7 @@ fragment. Supported fields are:
 - `footer`: optional custom footer HTML
 
 The generator highlights the navigation link matching the output path.
-Blog posts always highlight Blog.
+Blog posts always highlight Writing.
 
 For example, an updated blog post can use:
 

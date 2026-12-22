@@ -10,7 +10,7 @@ const SITE_URL: &str = "https://zacsimile.github.io";
 const NAV_ITEMS: [(&str, &str); 3] = [
     ("index.html", "About me"),
     ("research.html", "Research"),
-    ("blog.html", "Blog"),
+    ("blog.html", "Writing"),
 ];
 
 const SOCIAL_LINKS: [(&str, &str); 5] = [
@@ -349,7 +349,7 @@ fn render_page_body(page: &Page) -> String {
 
 /// Builds the blog listing page from the dated blog posts.
 fn render_blog_index(posts: &[&Page]) -> String {
-    let mut body = String::from("<h1>Blog</h1>\n<p class=\"lede\">Writing about imaging, mathematics, and other things that catch my interest.</p>\n<ul class=\"blog-posts\">\n");
+    let mut body = String::from("<h1>Writing</h1>\n<p class=\"lede\">Notes on imaging, mathematics, and other things that catch my interest.</p>\n<ul class=\"blog-posts\">\n");
     for post in posts {
         let date = post.date.as_deref().unwrap();
         let summary: &str = post.summary.as_deref().unwrap();
@@ -366,7 +366,7 @@ fn render_blog_index(posts: &[&Page]) -> String {
     body.push_str("</ul>\n<p><a href=\"rss.xml\" class=\"publication\">Subscribe via RSS</a></p>");
     let page = Page {
         output: "blog.html".into(),
-        title: "Zach Marin - Blog".into(),
+        title: "Zach Marin - Writing".into(),
         category: None,
         date: None,
         date_modified: None,
