@@ -261,9 +261,8 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
 
 .study-guide h2 { margin: 1.25rem 0 .5rem 1vw; }
 .study-guide h3 { margin: 0 0 .5rem 1vw; }
-.study-guide ul { margin-left: 1vw; padding-left: 0; }
+.study-guide ul { list-style: none; margin-left: 1vw; padding-left: 0; }
 .study-guide li { position: relative; padding-left: 1em; }
-.study-guide li::marker { content: ""; }
 .study-guide li::before {
     content: "";
     position: absolute;
